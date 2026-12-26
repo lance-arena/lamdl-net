@@ -152,6 +152,31 @@
   .verdict{padding:16px 20px;border-top:1px solid var(--line);color:var(--dim);font-size:15px;line-height:1.55}
   .verdict b{color:var(--ink)}
 
+  /* receipts / roast stats */
+  .receipts-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}
+  .receipt{border:1px solid var(--line);background:var(--panel);padding:24px 22px}
+  .receipt .tag{font-family:var(--mono);font-size:11px;letter-spacing:.3em;color:var(--red)}
+  .receipt .big{font-family:var(--display);font-size:clamp(40px,6vw,58px);line-height:1;margin:12px 0 6px}
+  .receipt .big small{font-size:15px;color:var(--dim);letter-spacing:.08em}
+  .receipt h3{margin:0 0 8px;font-size:17px}
+  .receipt p{margin:0;color:var(--dim);font-size:14px;line-height:1.6}
+  .sub-head{font-family:var(--display);font-size:clamp(24px,4vw,34px);letter-spacing:.04em;text-transform:uppercase;margin:44px 0 4px}
+  .sub-note{font-family:var(--mono);font-size:11px;letter-spacing:.18em;color:var(--faint);margin:0 0 10px;line-height:1.7}
+  .bar-row{display:grid;grid-template-columns:1fr auto;gap:5px 16px;padding:12px 6px;border-bottom:1px solid var(--line);align-items:center}
+  .bar-team{font-weight:700;font-size:15px}
+  .bar-team small{display:block;color:var(--dim);font-weight:400;font-size:13px;margin-top:2px;line-height:1.45}
+  .bar-val{font-family:var(--display);font-size:26px;line-height:1;text-align:right}
+  .bar-val small{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.15em;color:var(--faint);margin-top:4px}
+  .bar-track{grid-column:1/-1;height:6px;background:#222220;overflow:hidden}
+  .bar-track i{display:block;height:100%;background:linear-gradient(90deg,var(--amber),var(--red))}
+  .bar-track.acid i{background:linear-gradient(90deg,#7fb800,var(--acid))}
+  .fact-list{margin-top:6px}
+  .fact{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;padding:15px 6px;border-bottom:1px solid var(--line);align-items:baseline}
+  .fact .n{font-family:var(--display);font-size:28px;color:var(--acid);white-space:nowrap;line-height:1}
+  .fact .n.red{color:var(--red)}
+  .fact p{margin:0;color:var(--dim);font-size:14px;line-height:1.6}
+  .fact p b{color:var(--ink)}
+
   /* sacko */
   .sacko-hero{display:grid;grid-template-columns:auto 1fr;gap:26px;align-items:center;border:1px solid var(--red);background:linear-gradient(120deg,rgba(255,74,61,.14),transparent 55%);padding:28px 26px;margin-top:24px}
   .sacko-hero .big{font-family:var(--display);font-size:clamp(52px,10vw,92px);line-height:.9;color:var(--red)}
@@ -189,7 +214,8 @@
   footer p{font-family:var(--mono);font-size:11px;letter-spacing:.2em;color:var(--faint);line-height:2;margin:16px 0 0}
 
   @media (max-width:680px){
-    .awards,.shame-grid{grid-template-columns:1fr}
+    .awards,.shame-grid,.receipts-grid{grid-template-columns:1fr}
+    .fact{grid-template-columns:1fr;gap:4px}
     .trade-sides{grid-template-columns:1fr}
     .vs{justify-content:center;padding:10px;border-block:1px solid var(--line)}
     .side + .vs{border-inline:0}
@@ -250,6 +276,7 @@
     <a href="#awards">AWARDS</a>
     <a href="#rankings">POWER RANKINGS</a>
     <a href="#trades">TRADE GRADES</a>
+    <a href="#receipts">THE RECEIPTS</a>
     <a href="#sacko">SACKO WATCH</a>
     <a href="#shame">HALL OF SHAME</a>
     <a href="#standings">ALL-TIME</a>
@@ -290,8 +317,85 @@
       <div id="tradeList"></div>
     </section>
 
+    <section id="receipts">
+      <div class="sec-head"><span class="sec-num">04</span><h2>The Receipts</h2><span class="sec-note">MORE API DATA · MORE ROASTING · NO DUMBASS SPARED</span></div>
+
+      <div class="receipts-grid">
+        <article class="receipt">
+          <div class="tag">DUMBEST WAIVER BID</div>
+          <div class="big">$824</div>
+          <h3>Ass Boys bought Ollie Gordon II</h3>
+          <p>Week 3, 41% of the entire $2,000 budget, one bid, for a backup running back. They finished 4–10 with the third-fewest points in the league. Somewhere out there is a dumbass who looked at that roster and thought the missing piece cost eight hundred dollars.</p>
+        </article>
+        <article class="receipt">
+          <div class="tag">SECOND-DUMBEST WAIVER BID</div>
+          <div class="big">$499</div>
+          <h3>My Dog Lily bought Drew Lock</h3>
+          <p>Week 9. A quarter of the budget for a backup quarterback who is currently inactive. The Fighting Florida Men also paid $500 for Jalen Nailor in Week 1, who is no longer on any roster in this league. Two dumbasses, $999, zero starters.</p>
+        </article>
+        <article class="receipt">
+          <div class="tag">SUB-100 CLUB</div>
+          <div class="big">11 <small>OF 14 WEEKS</small></div>
+          <h3>Big TD's couldn't break 100</h3>
+          <p>Eleven weeks under 100 points, six under 90, a 91.5 weekly average, and the lowest score in the league seven times including Week 15. Their best week all year was 125.92, which Government Stooge would call a bye week. This was not a roster, it was a cry for help.</p>
+        </article>
+        <article class="receipt">
+          <div class="tag">BIGGEST WEEK, STILL NOT FIRST</div>
+          <div class="big">203.58</div>
+          <h3>Government Stooge, Week 10</h3>
+          <p>The highest score of the season, plus 195.84 in Week 3, the most points for, the fewest points against, and the best all-play record at 102–24. Still the 2 seed. Even when this dumbass does everything right, the universe files it under second place.</p>
+        </article>
+      </div>
+
+      <h3 class="sub-head">The FAAB Bonfire</h3>
+      <p class="sub-note">BUDGET GONE OF $2,000 · THREE DUMBASSES HIT ZERO AND STILL MISSED OR BARELY MADE THE PLAYOFFS</p>
+      <div id="faabList"></div>
+
+      <h3 class="sub-head">Bench Waste</h3>
+      <p class="sub-note">POTENTIAL POINTS MINUS ACTUAL POINTS · POINTS LEFT ROTTING BY DUMBASS LINEUP DECISIONS</p>
+      <div id="benchList"></div>
+
+      <h3 class="sub-head">Luck, Exposed</h3>
+      <p class="sub-note">ALL-PLAY RECORD VS ACTUAL RECORD · WHO THE SCHEDULE SAVED AND WHO IT SCREWED</p>
+      <div class="fact-list">
+        <div class="fact"><div class="n">13–1</div><p><b>The Rumblin Stummies</b> went 100–26 all-play, worth about 11 wins, and banked 13. Two free wins from the schedule, on top of a roster that didn't need them. The rich dumbass gets richer.</p></div>
+        <div class="fact"><div class="n red">24–102</div><p><b>State Park Caddy Boys</b> had the second-worst all-play record in the league and the second-fewest points against at 1,587.76. The schedule gift-wrapped them 4 wins they did not earn and saved them from a Sacko fight they deserved to lose.</p></div>
+        <div class="fact"><div class="n red">1,861.20</div><p><b>The Vibes Guys</b> faced the most points against in the league, then scored 88.5 in Week 14 and 101.34 in their playoff game. Unlucky all year, then dumbasses when it counted. A complete performance.</p></div>
+        <div class="fact"><div class="n">83–43</div><p><b>The Fighting Florida Men</b> were the third-best team by all-play record and finished 8–6, fourth place, first-round exit. Elite scoring, dumbass timing, every single week.</p></div>
+        <div class="fact"><div class="n red">13–113</div><p><b>Big TD's</b> all-play record. They would have lost to almost everybody, almost every week, which is exactly what happened. No bad luck here. Just a dumbass, accurately measured.</p></div>
+      </div>
+
+      <h3 class="sub-head">Blowouts &amp; Heartbreaks</h3>
+      <p class="sub-note">BIGGEST MARGINS AND CLOSEST CALLS OF 2026</p>
+      <div class="fact-list">
+        <div class="fact"><div class="n red">111.58</div><p><b>Week 2:</b> Government Stooge 176.06, Big TD's 64.48. The biggest blowout of the season, and it happened before anyone had even settled in. Big TD's season was over by Week 2; the other 12 weeks were a formality.</p></div>
+        <div class="fact"><div class="n red">93.76</div><p><b>Week 12:</b> The Self Medicators 185.64, The Vibes Guys 91.88. A 93-point loss in the final stretch, by a playoff team, to a .500 team. The vibes were not merely fraudulent, they were load-bearing.</p></div>
+        <div class="fact"><div class="n">2.14</div><p><b>Week 12:</b> Big TD's 92.54, State Park Caddy Boys 90.40. The closest game of the year was also Big TD's only win, between the two worst teams in the league, neither of whom broke 93. A pillow fight recorded for posterity.</p></div>
+        <div class="fact"><div class="n red">2.56</div><p><b>Week 5:</b> The Vibes Guys 121.80, Big TD's 119.24. The closest Big TD's came to a second win. Even their heartbreak is a dumbass stat: their best losing effort still wasn't enough.</p></div>
+        <div class="fact"><div class="n red">65.78</div><p><b>Ass Boys, 65.78 in Week 5</b> and <b>State Park Caddy Boys, 69.62 in Week 9</b> posted the lowest non-Big-TD's scores of the year. Congratulations to both dumbasses on losing the race to the bottom to a professional.</p></div>
+      </div>
+
+      <h3 class="sub-head">Waiver Wire Desperation</h3>
+      <p class="sub-note">175 COMPLETED WAIVER CLAIMS · 121 FAILED ONES · DIGNITY NOT INCLUDED</p>
+      <div class="fact-list">
+        <div class="fact"><div class="n">34</div><p><b>Copperwater Defenders</b> won 34 waiver claims, eight more than anyone else, armed with a net +$1,125 in FAAB harvested from trades. A dumbass with a metal detector on a beach full of other dumbasses' money.</p></div>
+        <div class="fact"><div class="n">36</div><p><b>The Rumblin Stummies</b> had 36 failed transactions, the most in the league, while going 13–1. The best team in the league is also its most desperate. Imagine the group chat if they'd ever actually needed help.</p></div>
+        <div class="fact"><div class="n red">1</div><p><b>Big TD's</b> had exactly one failed transaction all season and won nine waiver claims. At 1–13. The Sacko dumbass didn't even try to climb out; he just redecorated the hole.</p></div>
+        <div class="fact"><div class="n red">$428</div><p><b>Copperwater</b> paid $428 for Konata Mumpfield, who now sits on Government Stooge's roster, and $377 for Deshaun Watson, who sits on nobody's. Even the league's best FAAB thief has a dumbass drawer.</p></div>
+      </div>
+
+      <h3 class="sub-head">Future Picks, Future Problems</h3>
+      <p class="sub-note">WHO MORTGAGED TOMORROW AND WHO IS HOARDING IT</p>
+      <div class="fact-list">
+        <div class="fact"><div class="n">8</div><p><b>My Dog Lily</b> holds eight 2027 picks, including four first-rounders. They missed the playoffs and somehow own the future. The dog is running a better front office than every dumbass who made it.</p></div>
+        <div class="fact"><div class="n red">0</div><p><b>The Fighting Florida Men</b> hold zero 2027 draft picks. None. They also sent their 2029 first to My Dog Lily. A first-round playoff exit today, an empty draft room tomorrow. Florida dumbass economics, fully matured.</p></div>
+        <div class="fact"><div class="n">5</div><p><b>Big TD's</b> owns five of the ten 2027 second-round picks and three 2028 firsts. The worst team in league history is quietly sitting on half a draft class. Even a giga dumbass can hoard.</p></div>
+        <div class="fact"><div class="n red">0</div><p><b>Government Stooge</b> holds zero 2028 picks. The best roster by points has no 2028 draft at all. Win now or become the next cautionary tale, dumbass.</p></div>
+      </div>
+    </section>
+
     <section id="sacko">
-      <div class="sec-head"><span class="sec-num">04</span><h2>Sacko Watch</h2><span class="sec-note">2026 · DECIDED EARLY, BECAUSE BIG TD'S IS THAT BAD</span></div>
+      <div class="sec-head"><span class="sec-num">05</span><h2>Sacko Watch</h2><span class="sec-note">2026 · DECIDED EARLY, BECAUSE BIG TD'S IS THAT BAD</span></div>
       <div class="sacko-hero">
         <div class="big">SACKO</div>
         <div>
@@ -303,12 +407,12 @@
     </section>
 
     <section id="shame">
-      <div class="sec-head"><span class="sec-num">05</span><h2>Hall of Shame</h2><span class="sec-note">PERMANENT RECORD · NO EXPUNGEMENT FOR DUMBASSES</span></div>
+      <div class="sec-head"><span class="sec-num">06</span><h2>Hall of Shame</h2><span class="sec-note">PERMANENT RECORD · NO EXPUNGEMENT FOR DUMBASSES</span></div>
       <div class="shame-grid" id="shameGrid"></div>
     </section>
 
     <section id="standings">
-      <div class="sec-head"><span class="sec-num">06</span><h2>All-Time Standings</h2><span class="sec-note">2022–2026 · ★ = TITLE · RED = CURRENT SACKO DUMBASS</span></div>
+      <div class="sec-head"><span class="sec-num">07</span><h2>All-Time Standings</h2><span class="sec-note">2022–2026 · ★ = TITLE · RED = CURRENT SACKO DUMBASS</span></div>
       <table>
         <thead><tr><th>TEAM</th><th>W–L</th><th class="hide-m">POINTS FOR</th><th>TITLES</th><th>SACKOS</th></tr></thead>
         <tbody id="standingsBody"></tbody>
@@ -386,6 +490,32 @@ var ALLTIME = [
   {team:"My Dog Lily", wl:"24–46", pf:"7,776.06", titles:0, sackos:1, cls:""}
 ];
 
+var FAAB = [
+  {team:"My Dog Lily", used:2000, note:"Every dollar gone, 5–9, no playoffs — $499 of it was Drew Lock, dumbass"},
+  {team:"Big TD's", used:2000, note:"Every dollar gone, 1–13 — half of it was gifted to Copperwater for nothing"},
+  {team:"The Vibes Guys", used:2000, note:"Every dollar gone, backed into the playoffs, scored 101.34 and left"},
+  {team:"Government Stooge", used:1962, note:"Nearly empty, but at least the roster looks like it — rare non-dumbass spending"},
+  {team:"The Rumblin Stummies", used:1927, note:"13–1 and still burned almost everything — greedy dumbass, effective though"},
+  {team:"Ass Boys", used:1858, note:"$824 of this was one Ollie Gordon II bid. One. Dumbass."},
+  {team:"The Fighting Florida Men", used:1840, note:"Includes $500 for Jalen Nailor, who is on nobody's roster now"},
+  {team:"State Park Caddy Boys", used:1800, note:"Spent 90% of the budget to score 96.3 points a week — elite dumbass efficiency"},
+  {team:"Copperwater Defenders", used:1767, note:"Still had budget left after harvesting a net +$1,125 in trades — the thief keeps receipts"},
+  {team:"The Self Medicators", used:1646, note:"Left $354 unspent, the most in the league, and finished .500 — saving for a rainy dumbass day that already came"}
+];
+
+var BENCH = [
+  {team:"Copperwater Defenders", waste:416.0, note:"Most points wasted in the league and still 9–5 — imagine a competent dumbass with this roster"},
+  {team:"The Self Medicators", waste:411.2, note:"411 points on the bench, 7–7 record — the starters were the side effect"},
+  {team:"Ass Boys", waste:387.6, note:"79.2% lineup efficiency, worst in the league — a dumbass picking names out of a hat"},
+  {team:"Government Stooge", waste:373.1, note:"Wasted 373 points and still scored the most — depth covering for dumbassery"},
+  {team:"The Fighting Florida Men", waste:361.9, note:"Third-best scoring team, fourth place — the bench kept the receipts"},
+  {team:"The Rumblin Stummies", waste:333.3, note:"Bench outscored the starters in Week 7 and they won anyway — undefeated dumbass luck"},
+  {team:"The Vibes Guys", waste:320.0, note:"320 wasted points on a team that needed every single one of them"},
+  {team:"My Dog Lily", waste:256.0, note:"86.5% efficiency, best in the league — the only dumbass who set a lineup, on a 5–9 team"},
+  {team:"Big TD's", waste:255.8, note:"Low waste, because there was nothing on the bench worth starting — a special kind of dumbass"},
+  {team:"State Park Caddy Boys", waste:214.3, note:"Least waste in the league. Not skill — the roster had nothing to waste. Congratulations, dumbass"}
+];
+
 var TICKER = [
   "BREAKING: Big TD's finish 1–13, Sacko locked, punishment pending, dignity already gone",
   "SOURCES: Big TD's sent Copperwater $1,000 FAAB across two trades for nothing, like a dumbass",
@@ -394,7 +524,11 @@ var TICKER = [
   "The Rumblin Stummies win nine straight despite a manager who cannot set a lineup",
   "The Vibes Guys lose three straight, back into playoffs, lose immediately — fraudulent to the end",
   "State Park Caddy Boys lose seven straight, avoid Sacko only because a bigger dumbass exists",
-  "Florida Men pay three picks for Matthew Golden, exit playoffs in round one — dumbass economics"
+  "Florida Men pay three picks for Matthew Golden, exit playoffs in round one — dumbass economics",
+  "Ass Boys paid $824 for Ollie Gordon II, 41% of their budget, finished 4–10",
+  "My Dog Lily paid $499 for Drew Lock and hold eight 2027 picks — chaos with a plan",
+  "Big TD's scored under 100 in 11 of 14 weeks and own half the 2027 second round",
+  "Florida Men hold zero 2027 draft picks — the future has been declined"
 ];
 
 /* ============ RENDER ============ */
@@ -425,6 +559,17 @@ document.getElementById("tradeList").innerHTML = TRADES.map(function(tr){
     + '<div class="verdict">'+tr.verdict+'</div></article>';
 }).join("");
 
+function barList(el, rows, max, fmt, unit, acid){
+  document.getElementById(el).innerHTML = rows.map(function(r){
+    var v = r.used !== undefined ? r.used : r.waste;
+    return '<div class="bar-row"><div class="bar-team">'+esc(r.team)+'<small>'+esc(r.note)+'</small></div>'
+      + '<div class="bar-val">'+fmt(v)+'<small>'+unit+'</small></div>'
+      + '<div class="bar-track'+(acid?' acid':'')+'"><i style="width:'+Math.round(v/max*100)+'%"></i></div></div>';
+  }).join("");
+}
+barList("faabList", FAAB, 2000, function(v){return "$"+v.toLocaleString()}, "OF $2,000 GONE", false);
+barList("benchList", BENCH, 416, function(v){return v.toFixed(1)}, "PTS WASTED", true);
+
 document.getElementById("dangerList").innerHTML = SACKO.map(function(s){
   return '<div class="danger-row"><div class="danger-team">'+esc(s.team)+'<small>'+esc(s.note)+'</small></div>'
     + '<div class="danger-pct">'+s.pct+'%</div>'
@@ -446,18 +591,13 @@ var gate = document.getElementById("gate"), site = document.getElementById("site
     form = document.getElementById("gateForm"), pw = document.getElementById("pw"),
     err = document.getElementById("err"), fails = 0;
 var FAIL_LINES = ["NOPE.", "STILL NOPE.", "WRONG AGAIN, DUMBASS.", "THE PASSWORD IS NOT 'PASSWORD'."];
-var GATE_KEY = "lamdal_unlocked";
 function unlockGate(){
   gate.style.display = "none";
   site.hidden = false;
 }
-try {
-  if (window.localStorage.getItem(GATE_KEY) === "1") unlockGate();
-} catch (e) { /* storage unavailable — gate just shows again */ }
 form.addEventListener("submit", function(e){
   e.preventDefault();
   if (pw.value.trim().toUpperCase() === "TDG") {
-    try { window.localStorage.setItem(GATE_KEY, "1"); } catch (e) {}
     unlockGate();
     window.scrollTo(0,0);
   } else {
